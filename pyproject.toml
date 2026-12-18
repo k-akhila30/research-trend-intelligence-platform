@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-trend-intelligence"
+version = "0.1.0"
+description = "Research trend analytics and paper-category classification on a 2025-2026 arXiv snapshot"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "polars>=1.0",
+  "duckdb>=1.0",
+  "scikit-learn>=1.5",
+  "matplotlib>=3.8",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+embeddings = ["fastembed>=0.4"]
+dashboard = ["streamlit>=1.37", "pandas>=2.0"]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+research-trends = "research_trends.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
